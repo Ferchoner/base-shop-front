@@ -228,6 +228,12 @@ Si una decisión del frontend contradice o amplía una de la API, lo dice y cita
 - **Consecuencias:** la CI sigue fallando con cualquier vulnerabilidad alta o crítica nueva. Cuando salga una versión corregida de `node-forge` o Nuxt deje de usarla, el script avisa que la excepción sobra.
 - **Estado:** Aceptada (aprobada por el usuario el 2026-10-26).
 - **Nota (2026-11-26, TF-019):** `node-forge` 1.4.4 corrige GHSA-86w9-cpqp-85rv y siete vulnerabilidades altas nuevas que hacían fallar la CI. `listhen` acepta `^1.4.0`, así que basta con actualizar `package-lock.json`, sin `overrides`. La excepción se quitó y `audit-exceptions.json` queda vacío; el mecanismo sigue para las que vengan.
+- **Nota (2026-12-14, TF-024):** alertas nuevas publicadas del 1 al 4 de diciembre hacían fallar la auditoría de `main` y de los PRs de Dependabot.
+  - `cross-spawn` 7.0.6: GHSA-ghv9-86vm-4v8m (crítica), GHSA-m6qr-m48x-3xhh y GHSA-w3gc-668g-rf8f. Corregidas en 7.1.1; quienes lo usan (`eslint`, `execa`, `@modelcontextprotocol/client`) aceptan `^7.0.x`, así que basta con el lockfile: 7.1.2.
+  - `tar` 7.5.22: GHSA-25mm-r35j-6hgm, GHSA-mhqm-9wj8-w7r4 y GHSA-jmj2-9c5q-vw73. Solo la 8.0.0 las corrige, y lo trae `nuxt → nitropack → @vercel/nft → @mapbox/node-pre-gyp`, que pide `^7.4.0` también en su última versión (2.0.3). Se fuerza `tar` `^8.0.0` con `overrides` en `package.json` (elegido por el usuario, en vez de una excepción).
+  - Riesgo del override: es una combinación que `node-pre-gyp` no declara. `tar` 8 sigue publicando CommonJS con la misma API (`x`, `extract`) y pide Node 22 o posterior (el proyecto usa 24); `node-pre-gyp` solo lo carga en su comando `install`, y `@vercel/nft` lo usa para localizar binarios, así que el build no pasa por ahí. El build, los e2e y el presupuesto de rendimiento lo confirman.
+  - `ws` 8.22.0: GHSA-37g9-w4hg-h9qr. Corregida en 8.23.0; quienes lo usan (`happy-dom`, `puppeteer-core`, `@nuxt/devtools`) aceptan `^8.21` o `^8.22`, así que basta con el lockfile: 8.23.2. La copia de Lighthouse ya estaba en 7.5.14, corregida.
+  - El override se quita cuando `@mapbox/node-pre-gyp` acepte `tar` 8: `npm ls tar` lo muestra.
 
 ---
 

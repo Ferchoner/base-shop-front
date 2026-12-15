@@ -62,5 +62,8 @@
     "msw": false,
     "unrs-resolver": false,
     "vue-demi": false
+  },
+  "overrides": {
+    "tar": "^8.0.0"
   }
 }

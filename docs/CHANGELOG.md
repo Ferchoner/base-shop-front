@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- TF-024: la auditoría vuelve a pasar con las alertas publicadas a principios de diciembre. `cross-spawn` de 7.0.6 a 7.1.2 (una crítica y dos altas) y `ws` de 8.22.0 a 8.23.2 (una alta), solo en el lockfile. `tar` de 7.5.22 a 8.1.8 (tres altas) con `overrides`, porque `@mapbox/node-pre-gyp`, que lo trae por Nuxt, pide la 7 y la 7 no tiene arreglo (ADR-F011). Ninguno llega al navegador.
+
 - TF-022: `npm run perf:budget` funciona en Windows. Lanzaba `node_modules/.bin/lighthouse`, que ahí es un `.cmd` que Node solo ejecuta con una shell, y fallaba con `ENOENT`. Ahora corre la CLI de Lighthouse con el mismo Node, igual en todos los sistemas.
 
 - TF-023: Nuxt UI 4.13.1 y `@nuxt/icon` 2.6.3 sin pasar los topes de LCP. Los iconos se dibujan como SVG y no con máscara CSS (ADR-F016): en modo CSS, `@nuxt/icon` 2.6.2 o posterior partía el JavaScript inicial de 9 a 14 archivos. Se ven igual. Se quitan el `override` de `@nuxt/icon` y su exclusión, y la de Nuxt UI, de Dependabot.
