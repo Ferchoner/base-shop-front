@@ -36,6 +36,7 @@ Inicialización. Reglas, documentación y CI mínima hechas (TF-001). Stack deci
 - [x] TF-021 `npm run typecheck` también revisa scripts y tests (2026-11-27)
 - [x] TF-023 Nuxt UI 4.13 y `@nuxt/icon` 2.6.3 con los iconos como SVG (2026-11-27)
 - [x] TF-022 `npm run perf:budget` en Windows (2026-11-27)
+- [x] TF-024 Alertas nuevas de `cross-spawn`, `tar` y `ws` en la auditoría (2026-12-14)
 
 ## In Progress
 
